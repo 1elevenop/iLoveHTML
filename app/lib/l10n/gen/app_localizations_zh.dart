@@ -594,6 +594,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bridgeSitesHelp => '用逗号分隔,从上面的列表中选择。你自己的网站始终可以。不要填写登录或支付网站。';
 
   @override
+  String get loginInBrowser => '在手机浏览器中打开的登录页面(可选)';
+
+  @override
+  String get loginInBrowserHelp =>
+      '主机或 https:// 地址,用逗号分隔,例如 https://example.com/login。Google、Apple、Microsoft 和 Facebook 登录始终在浏览器中打开。浏览器有自己的登录状态,应用不会因此登录。';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return '请使用主机或 https:// 地址:\"$entry\"';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '\"$host\"不在上面的列表中';
   }

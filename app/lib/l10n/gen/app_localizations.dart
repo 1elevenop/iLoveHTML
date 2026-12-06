@@ -1052,6 +1052,24 @@ abstract class AppLocalizations {
   /// **'Comma-separated, from the list above. Your own site always can. Leave login and payment sites out.'**
   String get bridgeSitesHelp;
 
+  /// No description provided for @loginInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in pages that open in the phone\'s browser (optional)'**
+  String get loginInBrowser;
+
+  /// No description provided for @loginInBrowserHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts or https:// addresses, comma-separated, e.g. https://example.com/login. Google, Apple, Microsoft and Facebook sign-in always open there. The browser keeps its own login, so the app is not signed in by it.'**
+  String get loginInBrowserHelp;
+
+  /// No description provided for @invalidLoginLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a host or an https:// address: \"{entry}\"'**
+  String invalidLoginLink(String entry);
+
   /// No description provided for @bridgeSiteNotListed.
   ///
   /// In en, this message translates to:

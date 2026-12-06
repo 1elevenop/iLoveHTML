@@ -21,6 +21,7 @@ sourceSets {
             "com/html2apk/engine/**",
             "com/html2apk/runtime/ShareRules.kt", "com/html2apk/runtime/ShareRulesTest.kt",
             "com/html2apk/runtime/AppOrigins.kt", "com/html2apk/runtime/AppOriginsTest.kt",
+            "com/html2apk/runtime/LoginLinks.kt", "com/html2apk/runtime/LoginLinksTest.kt",
         )
     }
 }

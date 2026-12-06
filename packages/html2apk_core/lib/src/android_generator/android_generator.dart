@@ -112,6 +112,7 @@ class AndroidGenerator {
         'externalLinks': m.webView.externalLinks.name,
         'allowedHosts': m.webView.allowedHosts,
         'bridgeHosts': m.webView.bridgeHosts,
+        'openInBrowser': m.webView.openInBrowser,
         'userAgentSuffix': m.webView.userAgentSuffix,
         'pullToRefresh': m.webView.pullToRefresh,
         'fileUploads': m.webView.fileUploads,

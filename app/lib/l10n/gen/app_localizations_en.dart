@@ -606,6 +606,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Comma-separated, from the list above. Your own site always can. Leave login and payment sites out.';
 
   @override
+  String get loginInBrowser =>
+      'Sign-in pages that open in the phone\'s browser (optional)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'Hosts or https:// addresses, comma-separated, e.g. https://example.com/login. Google, Apple, Microsoft and Facebook sign-in always open there. The browser keeps its own login, so the app is not signed in by it.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'Use a host or an https:// address: \"$entry\"';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '\"$host\" is not in the list above';
   }

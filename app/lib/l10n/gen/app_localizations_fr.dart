@@ -610,6 +610,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Séparés par des virgules, parmi la liste ci-dessus. Votre propre site le peut toujours. N\'ajoutez pas les sites de connexion ou de paiement.';
 
   @override
+  String get loginInBrowser =>
+      'Pages de connexion ouvertes dans le navigateur du téléphone (facultatif)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'Hôtes ou adresses https://, séparés par des virgules, p. ex. https://example.com/login. La connexion Google, Apple, Microsoft et Facebook s\'y ouvre toujours. Le navigateur garde sa propre session : l\'app n\'est pas connectée pour autant.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'Utilisez un hôte ou une adresse https:// : « $entry »';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '« $host » n\'est pas dans la liste ci-dessus';
   }

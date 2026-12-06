@@ -599,6 +599,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'カンマ区切りで、上のリストから選びます。自分のサイトは常に使えます。ログインや支払いのサイトは入れないでください。';
 
   @override
+  String get loginInBrowser => 'スマートフォンのブラウザーで開くログインページ (任意)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'ホストまたは https:// アドレスをカンマ区切りで (例: https://example.com/login)。Google、Apple、Microsoft、Facebook のログインは常にブラウザーで開きます。ブラウザーのログインは別なので、アプリはログインされません。';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'ホストまたは https:// アドレスを使ってください:「$entry」';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '「$host」は上のリストにありません';
   }

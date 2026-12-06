@@ -607,6 +607,19 @@ class AppLocalizationsPt extends AppLocalizations {
       'Separados por vírgula, da lista acima. Seu próprio site sempre pode. Deixe de fora sites de login e de pagamento.';
 
   @override
+  String get loginInBrowser =>
+      'Páginas de login que abrem no navegador do celular (opcional)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'Hosts ou endereços https://, separados por vírgula, ex.: https://example.com/login. O login do Google, Apple, Microsoft e Facebook sempre abre lá. O navegador mantém o próprio login, então o app não fica conectado.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'Use um host ou um endereço https://: \"$entry\"';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '\"$host\" não está na lista acima';
   }
