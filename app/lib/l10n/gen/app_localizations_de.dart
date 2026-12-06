@@ -610,6 +610,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Durch Kommas getrennt, aus der Liste oben. Die eigene Website darf das immer. Anmelde- und Zahlungsseiten weglassen.';
 
   @override
+  String get loginInBrowser =>
+      'Anmeldeseiten, die im Browser des Telefons öffnen (optional)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'Hosts oder https://-Adressen, durch Kommas getrennt, z. B. https://example.com/login. Anmeldungen bei Google, Apple, Microsoft und Facebook öffnen immer dort. Der Browser behält seine eigene Anmeldung, die App wird dadurch nicht angemeldet.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'Host oder https://-Adresse verwenden: „$entry“';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '„$host“ steht nicht in der Liste oben';
   }

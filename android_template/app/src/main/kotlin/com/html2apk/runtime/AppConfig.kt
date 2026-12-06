@@ -16,6 +16,8 @@ data class AppConfig(
     val allowedHosts: Set<String>,
     /** The [allowedHosts] whose pages may also use the native bridge. */
     val bridgeHosts: Set<String>,
+    /** Sign-in pages opened in the phone's browser, even on the app's own site (see [LoginLinks]). */
+    val openInBrowser: List<LoginLinks.Rule>,
     val userAgentSuffix: String?,
     val pullToRefresh: Boolean,
     val fileUploads: Boolean,
@@ -105,6 +107,10 @@ data class AppConfig(
                 allowedHosts = allowedHosts,
                 // Never wider than the sites that open inside the app.
                 bridgeHosts = hostSet(json.optJSONArray("bridgeHosts")) intersect allowedHosts,
+                openInBrowser = LoginLinks.parseRules(buildList {
+                    val list = json.optJSONArray("openInBrowser")
+                    if (list != null) for (i in 0 until list.length()) list.optString(i).let(::add)
+                }),
                 userAgentSuffix = ua?.takeIf { it.isNotBlank() },
                 pullToRefresh = json.optBoolean("pullToRefresh", false),
                 fileUploads = json.optBoolean("fileUploads", false),

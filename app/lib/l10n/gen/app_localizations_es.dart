@@ -609,6 +609,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Separados por comas, de la lista de arriba. Tu propio sitio siempre puede. No incluyas sitios de inicio de sesión ni de pago.';
 
   @override
+  String get loginInBrowser =>
+      'Páginas de inicio de sesión que se abren en el navegador del teléfono (opcional)';
+
+  @override
+  String get loginInBrowserHelp =>
+      'Hosts o direcciones https://, separados por comas, p. ej. https://example.com/login. El inicio de sesión de Google, Apple, Microsoft y Facebook siempre se abre allí. El navegador guarda su propia sesión, así que la app no queda conectada.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return 'Usa un host o una dirección https://: \"$entry\"';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '\"$host\" no está en la lista de arriba';
   }

@@ -599,6 +599,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '쉼표로 구분하며 위 목록에 있는 사이트만 넣습니다. 내 사이트는 항상 사용할 수 있습니다. 로그인이나 결제 사이트는 넣지 마세요.';
 
   @override
+  String get loginInBrowser => '휴대폰 브라우저에서 열리는 로그인 페이지(선택)';
+
+  @override
+  String get loginInBrowserHelp =>
+      '호스트 또는 https:// 주소를 쉼표로 구분합니다(예: https://example.com/login). Google, Apple, Microsoft, Facebook 로그인은 항상 브라우저에서 열립니다. 브라우저 로그인은 별도이므로 앱은 로그인되지 않습니다.';
+
+  @override
+  String invalidLoginLink(String entry) {
+    return '호스트 또는 https:// 주소를 사용하세요: \"$entry\"';
+  }
+
+  @override
   String bridgeSiteNotListed(String host) {
     return '\"$host\"은(는) 위 목록에 없습니다';
   }

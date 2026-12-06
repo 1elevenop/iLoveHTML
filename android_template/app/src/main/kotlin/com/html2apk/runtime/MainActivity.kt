@@ -362,6 +362,10 @@ class MainActivity : Activity() {
     private fun openExternally(uri: Uri) {
         if (config.externalLinks == AppConfig.ExternalLinks.BLOCK) return
         if (uri.scheme !in EXTERNAL_SCHEMES) return
+        openInBrowser(uri)
+    }
+
+    private fun openInBrowser(uri: Uri) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
         } catch (_: ActivityNotFoundException) {
@@ -531,6 +535,11 @@ class MainActivity : Activity() {
             // The bundled error page links here so "Try again" works even with JavaScript off.
             if (url.scheme == "https" && url.host == ASSET_HOST && url.path == RETRY_PATH) {
                 view.loadUrl(failedUrl ?: startUrl())
+                return true
+            }
+            if (url.host != ASSET_HOST && LoginLinks.opensInBrowser(url.scheme, url.host, url.path, config.openInBrowser)) {
+                // Sign-in providers refuse WebViews, so this ignores the "block external links" choice.
+                if (request.isForMainFrame || request.hasGesture()) openInBrowser(url)
                 return true
             }
             if (isInternal(url)) return false

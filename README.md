@@ -334,7 +334,9 @@ off-site links handed to the browser, WebView debugging only in debug builds.
 notifications are on. Share, saving files and notifications answer only the
 app's own site, plus the hosts a URL project lists under "Sites that can
 also share, save files and notify"; other sites that open inside the app do
-not get them. App data is excluded from backups and device transfers.
+not get them. Google, Apple, Microsoft and Facebook sign-in pages, and any
+sign-in pages a URL project lists, open in the phone's browser (which keeps
+its own login, separate from the app). App data is excluded from backups and device transfers.
 Windows apps follow the same Downloads, File uploads and Local storage
 switches. To report a security problem see [SECURITY.md](SECURITY.md).
 

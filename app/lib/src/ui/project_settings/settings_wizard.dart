@@ -43,6 +43,7 @@ class _ProjectSettingsWizardState extends State<ProjectSettingsWizard> with Auto
   late final _siteUrl = TextEditingController(text: _m.source.type == SourceType.url ? _m.source.entry : '');
   late final _hosts = TextEditingController(text: _m.webView.allowedHosts.join(', '));
   late final _bridgeHosts = TextEditingController(text: _m.webView.bridgeHosts.join(', '));
+  late final _loginLinks = TextEditingController(text: _m.webView.openInBrowser.join(', '));
   late final _statusColor = TextEditingController(text: _m.appearance.statusBarColor);
   late final _navColor = TextEditingController(text: _m.appearance.navigationBarColor);
   late final _splashColor = TextEditingController(text: _m.appearance.splashBackgroundColor);
@@ -65,6 +66,7 @@ class _ProjectSettingsWizardState extends State<ProjectSettingsWizard> with Auto
       _siteUrl,
       _hosts,
       _bridgeHosts,
+      _loginLinks,
       _statusColor,
       _navColor,
       _splashColor,
@@ -98,6 +100,7 @@ class _ProjectSettingsWizardState extends State<ProjectSettingsWizard> with Auto
         shareTarget: () => target.isEmpty ? null : target,
         allowedHosts: _parseHosts(_hosts.text),
         bridgeHosts: _parseHosts(_bridgeHosts.text),
+        openInBrowser: _parseHosts(_loginLinks.text),
       ),
       // Set by release builds, not by this form: always keep the stored value.
       releaseCertSha256: () => _current.manifest.releaseCertSha256,
@@ -547,7 +550,7 @@ class _ProjectSettingsWizardState extends State<ProjectSettingsWizard> with Auto
             controller: _hosts,
             decoration: InputDecoration(
               labelText: context.l10n.otherSites,
-              hintText: 'login.example.com, cdn.example.com',
+              hintText: 'cdn.example.com, shop.example.com',
               helperText: context.l10n.otherSitesHelp,
               helperMaxLines: 2,
             ),
@@ -573,6 +576,24 @@ class _ProjectSettingsWizardState extends State<ProjectSettingsWizard> with Auto
               final inApp = _parseHosts(_hosts.text);
               for (final h in _parseHosts(v ?? '')) {
                 if (!inApp.contains(h)) return context.l10n.bridgeSiteNotListed(h);
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _loginLinks,
+            decoration: InputDecoration(
+              labelText: context.l10n.loginInBrowser,
+              hintText: 'https://example.com/login, login.example.com',
+              helperText: context.l10n.loginInBrowserHelp,
+              helperMaxLines: 4,
+            ),
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            validator: (v) {
+              for (final e in _parseHosts(v ?? '')) {
+                if (!isLoginLinkRule(e)) return context.l10n.invalidLoginLink(e);
               }
               return null;
             },

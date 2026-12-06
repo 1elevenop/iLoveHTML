@@ -513,6 +513,16 @@
   "otherSitesHelp": "Comma-separated. Links to any other site open in the browser.",
   "bridgeSites": "Sites that can also share, save files and notify (optional)",
   "bridgeSitesHelp": "Comma-separated, from the list above. Your own site always can. Leave login and payment sites out.",
+  "loginInBrowser": "Sign-in pages that open in the phone's browser (optional)",
+  "loginInBrowserHelp": "Hosts or https:// addresses, comma-separated, e.g. https://example.com/login. Google, Apple, Microsoft and Facebook sign-in always open there. The browser keeps its own login, so the app is not signed in by it.",
+  "invalidLoginLink": "Use a host or an https:// address: \"{entry}\"",
+  "@invalidLoginLink": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
   "bridgeSiteNotListed": "\"{host}\" is not in the list above",
   "@bridgeSiteNotListed": {
     "placeholders": {

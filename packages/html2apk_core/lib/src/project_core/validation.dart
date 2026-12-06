@@ -101,6 +101,14 @@ List<ValidationIssue> validateManifest(ProjectManifest m) {
       issues.add(ValidationIssue('webView.allowedHosts', 'Invalid host "$host"'));
     }
   }
+  if (m.webView.openInBrowser.length > 20) {
+    issues.add(const ValidationIssue('webView.openInBrowser', 'At most 20 sign-in pages can open in the browser'));
+  }
+  for (final entry in m.webView.openInBrowser) {
+    if (!isLoginLinkRule(entry)) {
+      issues.add(ValidationIssue('webView.openInBrowser', 'Use a host or an https:// address, not "$entry"'));
+    }
+  }
   for (final host in m.webView.bridgeHosts) {
     if (!m.webView.allowedHosts.contains(host)) {
       issues.add(ValidationIssue('webView.bridgeHosts', '"$host" is not one of the sites that open inside the app'));
@@ -172,4 +180,17 @@ String? shortcutPageError(SourceType type, String page) {
       if (!page.startsWith('/') || page.startsWith('//')) return 'Use a path like /cart or a full https:// address';
   }
   return null;
+}
+
+final _loginHost = RegExp(r'^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$');
+
+/// An `openInBrowser` entry: a host (`login.example.com`) or an https URL
+/// (`https://example.com/login`). Mirrors LoginLinks.parseRule in the template.
+bool isLoginLinkRule(String entry) {
+  final e = entry.trim().toLowerCase();
+  if (e.isEmpty || e.length > 500) return false;
+  if (!e.contains('://')) return _loginHost.hasMatch(e);
+  if (!e.startsWith('https://')) return false;
+  final host = e.substring('https://'.length).split(RegExp(r'[/?#]')).first;
+  return _loginHost.hasMatch(host);
 }

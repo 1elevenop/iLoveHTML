@@ -90,6 +90,7 @@ class WebViewSettings {
     this.externalLinks = ExternalLinkPolicy.browser,
     this.allowedHosts = const [],
     this.bridgeHosts = const [],
+    this.openInBrowser = const [],
     this.userAgentSuffix,
     this.pullToRefresh = false,
     this.fileUploads = true,
@@ -113,6 +114,12 @@ class WebViewSettings {
   /// saving files, notifications). The app's own site always can; a login
   /// or payment site that only needs to open inside the app should not.
   final List<String> bridgeHosts;
+
+  /// Sign-in pages opened in the phone's browser instead of the app: hosts
+  /// (`login.example.com`) or https URL prefixes (`https://example.com/login`).
+  /// Google, Apple, Microsoft and Facebook sign-in always open there. The
+  /// browser keeps its own cookies, so the app is not signed in by them.
+  final List<String> openInBrowser;
   final String? userAgentSuffix;
 
   /// Swipe down at the top of a page to reload it (or retry after an error).
@@ -151,6 +158,7 @@ class WebViewSettings {
         'externalLinks': externalLinks.name,
         'allowedHosts': allowedHosts,
         'bridgeHosts': bridgeHosts,
+        'openInBrowser': openInBrowser,
         'userAgentSuffix': userAgentSuffix,
         'pullToRefresh': pullToRefresh,
         'fileUploads': fileUploads,
@@ -169,6 +177,7 @@ class WebViewSettings {
     ExternalLinkPolicy? externalLinks,
     List<String>? allowedHosts,
     List<String>? bridgeHosts,
+    List<String>? openInBrowser,
     String? Function()? userAgentSuffix,
     bool? pullToRefresh,
     bool? fileUploads,
@@ -186,6 +195,7 @@ class WebViewSettings {
         externalLinks: externalLinks ?? this.externalLinks,
         allowedHosts: allowedHosts ?? this.allowedHosts,
         bridgeHosts: bridgeHosts ?? this.bridgeHosts,
+        openInBrowser: openInBrowser ?? this.openInBrowser,
         userAgentSuffix: userAgentSuffix != null ? userAgentSuffix() : this.userAgentSuffix,
         pullToRefresh: pullToRefresh ?? this.pullToRefresh,
         fileUploads: fileUploads ?? this.fileUploads,
@@ -205,6 +215,7 @@ class WebViewSettings {
         allowedHosts: [...?(json['allowedHosts'] as List?)?.cast<String>()],
         // Projects saved before this list existed gave the bridge to every allowed host.
         bridgeHosts: [...?((json['bridgeHosts'] ?? json['allowedHosts']) as List?)?.cast<String>()],
+        openInBrowser: [...?(json['openInBrowser'] as List?)?.cast<String>()],
         userAgentSuffix: json['userAgentSuffix'] as String?,
         pullToRefresh: json['pullToRefresh'] as bool? ?? false,
         fileUploads: json['fileUploads'] as bool? ?? true,
