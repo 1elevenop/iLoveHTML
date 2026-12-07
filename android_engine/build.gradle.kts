@@ -1,7 +1,7 @@
 // Desktop JVM build of the platform-independent signing code, for unit tests.
 // Android apps compile these same sources directly (see app/ and the prototype).
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 kotlin {
