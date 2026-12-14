@@ -18,7 +18,7 @@ dependencies:
   html2apk_core:
     path: ../packages/html2apk_core
   intl: ^0.20.3  # the version flutter_localizations pins
-  local_auth: ^3.0.2
+  local_auth: ^3.0.3
   package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
