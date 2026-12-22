@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Orientation;
+import 'package:flutter/services.dart';
 import 'package:html2apk_core/html2apk_core.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
+import 'console_prompt.dart';
+import 'console_sheet.dart';
 import 'l10n.dart';
 import 'theme.dart';
 
@@ -21,13 +24,6 @@ enum Viewport {
   final double? width;
 
   String labelFor(BuildContext context) => this == device ? context.l10n.thisDevice : label;
-}
-
-class _Entry {
-  _Entry(this.kind, this.text);
-
-  final String kind; // log, warn, error, missing, blocked, http
-  final String text;
 }
 
 /// Previews a project with the same navigation rules as the generated app:
@@ -52,7 +48,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
   bool _canBack = false;
   bool _canForward = false;
   Viewport _viewport = Viewport.device;
-  final List<_Entry> _entries = [];
+  final List<ConsoleEntry> _entries = [];
 
   ProjectManifest get _m => widget.project.manifest;
   bool get _local => _m.source.type == SourceType.local;
@@ -64,13 +60,14 @@ class _PreviewScreenState extends State<PreviewScreen> {
   }
 
   Future<void> _start() async {
-    final l = context.l10n;
     try {
       final Uri start;
       if (_local) {
         final server = await PreviewServer.start(widget.project.sourceDir);
         _server = server;
-        _missingSub = server.onMissing.listen((path) => _add('missing', l.fileNotFound(path)));
+        _missingSub = server.onMissing.listen((path) {
+          if (mounted) _add('missing', context.l10n.fileNotFound(path), raw: path);
+        });
         start = server.urlFor(_m.source.entry);
       } else {
         start = Uri.parse(_m.source.entry);
@@ -86,15 +83,23 @@ class _PreviewScreenState extends State<PreviewScreen> {
           onNavigationRequest: (req) {
             final uri = Uri.tryParse(req.url);
             if (uri != null && _isInternal(uri, start)) return NavigationDecision.navigate;
-            _add('blocked', context.l10n.wouldOpenOutside(req.url));
+            _add('blocked', context.l10n.wouldOpenOutside(req.url), raw: req.url);
             return NavigationDecision.prevent;
           },
           onProgress: (p) => setState(() => _progress = p),
           onUrlChange: (c) => _onUrl(c.url),
           onPageFinished: _onUrl,
-          onHttpError: (e) => _add('http', 'HTTP ${e.response?.statusCode}: ${e.request?.uri ?? ''}'),
+          onHttpError: (e) {
+            final uri = e.request?.uri;
+            // WebView asks for this by itself; the project's files are below the server's token.
+            if (_local && uri != null && _isInternal(uri, start) && uri.path == '/favicon.ico') return;
+            _add('http', 'HTTP ${e.response?.statusCode}: ${uri ?? ''}');
+          },
           onWebResourceError: (e) {
-            if (e.isForMainFrame ?? true) _add('error', context.l10n.pageFailedToLoad(e.description, e.url ?? ''));
+            if (e.isForMainFrame ?? true) {
+              _add('error', context.l10n.pageFailedToLoad(e.description, e.url ?? ''),
+                  raw: 'Page failed to load: ${e.description} (${e.url ?? ''})');
+            }
           },
         ));
       // The previewed site is untrusted and runs inside iLoveHTML, whose private
@@ -139,9 +144,9 @@ class _PreviewScreenState extends State<PreviewScreen> {
     return base != null && url.startsWith(base) ? '/${url.substring(base.length)}' : url;
   }
 
-  void _add(String kind, String text) {
+  void _add(String kind, String text, {String? raw}) {
     if (!mounted) return;
-    setState(() => _entries.add(_Entry(kind, text)));
+    setState(() => _entries.add(ConsoleEntry(kind, text, raw: raw)));
   }
 
   @override
@@ -151,44 +156,30 @@ class _PreviewScreenState extends State<PreviewScreen> {
     super.dispose();
   }
 
-  int get _problemCount => _entries.where((e) => e.kind != 'log').length;
+  int get _problemCount => _entries.where((e) => e.isProblem).length;
 
   void _showConsole() {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (c) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.5,
-        maxChildSize: 0.9,
-        builder: (c, scroll) => _entries.isEmpty
-            ? Center(child: Text(context.l10n.noConsoleMessages))
-            : ListView.separated(
-                controller: scroll,
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                itemCount: _entries.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (c, i) {
-                  final e = _entries[i];
-                  final scheme = Theme.of(c).colorScheme;
-                  final (icon, color) = switch (e.kind) {
-                    'error' || 'http' => (Icons.error_outline, scheme.error),
-                    'missing' => (Icons.broken_image_outlined, scheme.error),
-                    'warn' => (Icons.warning_amber, scheme.tertiary),
-                    'blocked' => (Icons.open_in_new, scheme.secondary),
-                    _ => (Icons.chevron_right, scheme.onSurfaceVariant),
-                  };
-                  return ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(icon, color: color, size: 20),
-                    title: SelectableText(e.text, style: monoStyle(c, size: 12)),
-                  );
-                },
-              ),
-      ),
+      builder: (c) => ConsoleSheet(entries: _entries, onCopyPrompt: _problemCount > 0 ? () => _copyPrompt(c) : null),
     );
+  }
+
+  Future<void> _copyPrompt(BuildContext sheet) async {
+    final prompt = buildConsolePrompt(_entries, page: _currentUrl, baseUrl: _server?.baseUri.toString());
+    if (prompt == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
+    // The sheet would cover the message.
+    Navigator.pop(sheet);
+    try {
+      await Clipboard.setData(ClipboardData(text: prompt));
+      messenger.showSnackBar(SnackBar(content: Text(l.aiPromptCopied)));
+    } on PlatformException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l.couldNotCopy(e.message ?? e.code))));
+    }
   }
 
   @override

@@ -177,7 +177,7 @@ Security work still open is listed in [security-review.md](security-review.md)
 ### Milestone 11: For People Who Build with AI
 In build order. Suggested next, because the first two build on the existing
 preview console and code editor.
-- [ ] Copy errors as an AI prompt from the preview console
+- [x] Copy errors as an AI prompt from the preview console (Android)
 - [ ] Paste HTML → app
 - [ ] Make it work offline (download CDN files into the project)
 - [ ] MCP server on the CLI, after a simple agent skill and a demo show demand

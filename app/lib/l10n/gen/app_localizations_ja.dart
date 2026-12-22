@@ -355,6 +355,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noConsoleMessages => 'コンソールのメッセージや問題はありません';
 
   @override
+  String get copyAsAiPrompt => 'AI 用プロンプトとしてコピー';
+
+  @override
+  String get aiPromptCopied => 'コピーしました。AI アシスタントに貼り付けてください。';
+
+  @override
+  String couldNotCopy(String error) {
+    return 'コピーできませんでした: $error';
+  }
+
+  @override
   String get viewport => '表示サイズ';
 
   @override

@@ -355,6 +355,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noConsoleMessages => '콘솔 메시지나 문제가 없습니다';
 
   @override
+  String get copyAsAiPrompt => 'AI 프롬프트로 복사';
+
+  @override
+  String get aiPromptCopied => '복사했습니다. AI 어시스턴트에 붙여넣으세요.';
+
+  @override
+  String couldNotCopy(String error) {
+    return '복사할 수 없습니다: $error';
+  }
+
+  @override
   String get viewport => '뷰포트';
 
   @override
