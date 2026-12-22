@@ -3,6 +3,25 @@
 Older release notes. The newest release is described in the [README](README.md).
 Every release: [GitHub releases](https://github.com/1elevenop/iLoveHTML/releases).
 
+## What's new in 1.2.5
+
+- **New look:** a bold, high-contrast design with thick outlines, hard shadows
+  and colour blocks, a new logo and app icon, light and dark mode, and five
+  accent colours (yellow, pink, purple, teal, green).
+- **Project settings in 4 steps:** Basics → Look → Features → Security &
+  finish, with a progress bar. Jump to any step; Save checks every step and
+  takes you to the one that needs fixing; the last step lists your unsaved changes.
+- **Code editor:** edit a project's HTML, CSS and JavaScript in the app, with
+  syntax highlighting, tabs, find & replace and a live preview (a floating
+  window on Android, your browser on Windows). **New blank site** starts you
+  off with a page, a stylesheet and a script.
+- **Security:** the "Install on phone" link only answers devices on your own
+  network segment, rate-limits requests and stops after 20 downloads; CI now
+  scans for leaked secrets and vulnerable dependencies
+  ([audit](docs/security-audit-2026-11.md)).
+
+Full notes: [release 1.2.5](https://github.com/1elevenop/iLoveHTML/releases/tag/v1.2.5).
+
 ## What's new in 1.2.3
 
 A security release ([what was reviewed](docs/security-review.md)).

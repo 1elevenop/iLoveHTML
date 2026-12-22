@@ -26,6 +26,9 @@ function Check($name, [bool]$ok, $detail = '') {
 }
 
 try {
+    # Windows PowerShell 5 turns a native tool's stderr output into an error, which
+    # 'Stop' would make fatal. From here on Check decides what failed.
+    $ErrorActionPreference = 'Continue'
     # Throwaway release key; the password lives only in this process's environment.
     $env:HTML2APK_KEYSTORE_PASSWORD = [guid]::NewGuid().ToString('N')
     $ks = Join-Path $work 'e2e.jks'
