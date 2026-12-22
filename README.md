@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/1elevenop/iLoveHTML/releases/latest">Download iLoveHTML 1.2.5</a></b><br>
+  <b><a href="https://github.com/1elevenop/iLoveHTML/releases/latest">Download iLoveHTML 1.2.6</a></b><br>
   Android APK (Android 10+) and Windows ZIP (10/11, 64-bit), with SHA-256 checksums.
 </p>
 
@@ -73,22 +73,20 @@ dart run bin/html2apk.dart --zip ../../samples/demo-site.zip --name "iLoveHTML D
 **Supported versions:** iLoveHTML for Android and every app it builds need
 Android 10 (API 29) or newer ([ADR 0010](docs/adr/0010-android-10-minimum.md)).
 
-## What's new in 1.2.5
+## What's new in 1.2.6
 
-- **New look:** a bold, high-contrast design with thick outlines, hard shadows
-  and colour blocks, a new logo and app icon, light and dark mode, and five
-  accent colours (yellow, pink, purple, teal, green).
-- **Project settings in 4 steps:** Basics → Look → Features → Security &
-  finish, with a progress bar. Jump to any step; Save checks every step and
-  takes you to the one that needs fixing; the last step lists your unsaved changes.
-- **Code editor:** edit a project's HTML, CSS and JavaScript in the app, with
-  syntax highlighting, tabs, find & replace and a live preview (a floating
-  window on Android, your browser on Windows). **New blank site** starts you
-  off with a page, a stylesheet and a script.
-- **Security:** the "Install on phone" link only answers devices on your own
-  network segment, rate-limits requests and stops after 20 downloads; CI now
-  scans for leaked secrets and vulnerable dependencies
-  ([audit](docs/security-audit-2026-11.md)).
+**Rebuild your apps with 1.2.6** to get the first two fixes, which live inside them.
+
+- **Downloads (Android apps):** files a page makes itself, such as a PDF or an
+  image, now also save on sites with a strict security policy (for example
+  claude.ai pages). They ended in "Download failed" before.
+- **Sign-in (Android apps):** Google, Apple, Microsoft and Facebook sign-in pages
+  open in the phone's browser, because they refuse to work inside apps. URL
+  projects can list more sign-in pages under Project settings.
+- **Copy as AI prompt (Android):** the preview's console has a button that
+  copies the page's problems as a prompt for your AI assistant, without your
+  source code or the parts of links that can hold tokens.
+- **Preview:** no more false "favicon.ico" error on pages without an icon.
 
 Older release notes: [CHANGELOG.md](CHANGELOG.md).
 

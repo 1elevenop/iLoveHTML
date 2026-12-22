@@ -16,6 +16,16 @@ Here's what's needed to make it a polished **standalone desktop product**:
 
 ---
 
+## ✅ Done in 1.2.6
+
+| Feature | Notes |
+|---|---|
+| Copy errors as an AI prompt | Button in the Android preview console |
+| Downloads under a strict security policy | `blob:` and `data:` files save on sites such as claude.ai |
+| Sign-in pages in the phone's browser | Google, Apple, Microsoft, Facebook, and pages a URL project lists |
+
+---
+
 ## ✅ Done in 1.2.5 (2026-11-20)
 
 | Feature | Notes |
