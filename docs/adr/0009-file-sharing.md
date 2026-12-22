@@ -53,6 +53,10 @@ the picture to stay in their gallery afterwards.
 - **Downloads:** with `galleryFolder` set, downloaded `data:`/`blob:`
   images are saved to `Pictures/<galleryFolder>` instead of Downloads
   (Android 10+). Everything else is unchanged.
+  The page script keeps the `Blob` behind each `blob:` URL and reads it
+  with `FileReader`. It does not `fetch()` the URL, because a site's
+  Content-Security-Policy (`connect-src` without `blob:`, as on claude.ai)
+  blocks that and every download ended in "Download failed".
 
 ## Consequences
 

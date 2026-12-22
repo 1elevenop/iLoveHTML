@@ -321,8 +321,8 @@ class PageBridge(
     /**
      * Runs at document start in the app's own origins. Adds navigator.share
      * (text and links, plus image and PDF files), records the file name of
-     * download links, and delays URL.revokeObjectURL so a blob is still
-     * readable when the download starts.
+     * download links, keeps the Blob behind each blob: URL, and delays
+     * URL.revokeObjectURL so a blob is still readable when the download starts.
      */
     private fun pageScript(): String = """
 (function () {
@@ -420,16 +420,26 @@ class PageBridge(
   var click = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () { remember(this); return click.apply(this, arguments); };
   document.addEventListener('click', function (e) { remember(e.target && e.target.closest && e.target.closest('a')); }, true);
-  var revoke = URL.revokeObjectURL;
-  URL.revokeObjectURL = function (u) { setTimeout(function () { revoke.call(URL, u); }, 60000); };
+  // Keep each Blob: a page's Content-Security-Policy (connect-src) can block fetch() of blob: and data: URLs.
+  var blobs = new Map(), create = URL.createObjectURL, revoke = URL.revokeObjectURL;
+  URL.createObjectURL = function (o) {
+    var u = create.apply(URL, arguments);
+    if (o instanceof Blob) blobs.set(u, o);
+    return u;
+  };
+  URL.revokeObjectURL = function (u) { setTimeout(function () { blobs.delete(String(u)); revoke.call(URL, u); }, 60000); };
   bridge.sendBlob = function (u, id, mime, max) {
     var fail = function () { bridge.postMessage(JSON.stringify({ type: 'blob', id: id, error: true })); };
-    fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+    var send = function (data, type) {
+      bridge.postMessage(JSON.stringify({ type: 'blob', id: id, name: names[u] || '', mime: type || mime, data: data }));
+    };
+    // Android decodes a data: URL itself and checks its size.
+    if (/^data:/i.test(u)) return send('data:' + u.slice(5), '');
+    var kept = blobs.get(u);
+    (kept ? Promise.resolve(kept) : fetch(u).then(function (r) { return r.blob(); })).then(function (b) {
       if (b.size > max) return fail();
       var fr = new FileReader();
-      fr.onload = function () {
-        bridge.postMessage(JSON.stringify({ type: 'blob', id: id, name: names[u] || '', mime: b.type || mime, data: fr.result }));
-      };
+      fr.onload = function () { send(fr.result, b.type); };
       fr.onerror = fail;
       fr.readAsDataURL(b);
     }).catch(fail);
