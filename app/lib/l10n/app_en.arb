@@ -434,6 +434,16 @@
   "noMissingFiles": "No missing files found",
   "openProject": "Open project",
   "noConsoleMessages": "No console messages or issues",
+  "copyAsAiPrompt": "Copy as AI prompt",
+  "aiPromptCopied": "Copied. Paste it into your AI assistant.",
+  "couldNotCopy": "Could not copy: {error}",
+  "@couldNotCopy": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "viewport": "Viewport",
   "consoleAndIssues": "Console and issues",
   "checkWebsite": "Check website",

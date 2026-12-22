@@ -360,6 +360,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noConsoleMessages => 'Keine Konsolenmeldungen oder Probleme';
 
   @override
+  String get copyAsAiPrompt => 'Als KI-Prompt kopieren';
+
+  @override
+  String get aiPromptCopied =>
+      'Kopiert. Füge den Text in deinen KI-Assistenten ein.';
+
+  @override
+  String couldNotCopy(String error) {
+    return 'Kopieren fehlgeschlagen: $error';
+  }
+
+  @override
   String get viewport => 'Ansichtsgröße';
 
   @override

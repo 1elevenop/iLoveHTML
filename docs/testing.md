@@ -13,6 +13,7 @@
 | Windows .exe apps (host) | `powershell -File tools/build_windows_wrapper.ps1`, then `cd app && flutter test test/exe_builder_test.dart` | Builds and runs real exes: page/JS from the exe, 404s, `file://` refused, icon found by Windows, offline page for URL apps |
 | Windows app UI | `cd app && flutter test integration_test/windows_ui_test.dart -d windows` | The real Windows app: project → browser preview → debug APK → release APK → version rule → App Bundle |
 | Preview security (on device) | `cd app && flutter test integration_test/preview_security_test.dart -d <device>` | A previewed page tries `file://` and `content://` by XHR, iframe and navigation; nothing may be readable and the navigation must be blocked |
+| Copy as AI prompt (on device) | `cd app && flutter test integration_test/copy_prompt_test.dart -d <device>` | A broken page in the preview: the prompt on the clipboard lists the problems, without log lines, URL queries or the preview address |
 
 `flutter test integration_test` uninstalls iLoveHTML when it finishes,
 which deletes the app's projects and saved signing keys on that device.

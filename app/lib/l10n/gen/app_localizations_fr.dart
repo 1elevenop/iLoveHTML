@@ -360,6 +360,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noConsoleMessages => 'Aucun message ni problème dans la console';
 
   @override
+  String get copyAsAiPrompt => 'Copier comme prompt IA';
+
+  @override
+  String get aiPromptCopied => 'Copié. Collez-le dans votre assistant IA.';
+
+  @override
+  String couldNotCopy(String error) {
+    return 'Impossible de copier : $error';
+  }
+
+  @override
   String get viewport => 'Fenêtre d\'affichage';
 
   @override

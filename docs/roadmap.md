@@ -16,6 +16,21 @@ Here's what's needed to make it a polished **standalone desktop product**:
 
 ---
 
+## ✅ Done in 1.2.5 (2026-11-20)
+
+| Feature | Notes |
+|---|---|
+| New look, logo and app icon | Light and dark mode, five accent colours |
+| Project settings in 4 steps | Basics → Look → Features → Security & finish |
+| Code editor | HTML, CSS and JavaScript with highlighting, tabs, find & replace and live preview |
+| New blank site | Starts a project with a page, a stylesheet and a script |
+| Safer "Install on phone" link | Own network segment only, rate limit, stops after 20 downloads |
+| CI security scans | Leaked secrets and vulnerable dependencies ([audit](security-audit-2026-11.md)) |
+
+Releases 1.2.0 to 1.2.3 are in the [changelog](../CHANGELOG.md).
+
+---
+
 ## ✅ Done in 1.1.1 (2026-11-06)
 
 | Feature | Notes |
@@ -59,6 +74,7 @@ and an Android 10 phone.
 **4. Template Library**
 - Let users pick a starter template (blog, portfolio, shop, dashboard)
 - Huge for non-developers who want to create apps from scratch
+- ✅ Started: **New blank site** (1.2.5) gives one starter page; ready-made templates are open
 
 **5. Google Play Publisher Integration**
 - Google Play Console API: auto-upload AABs after build
@@ -99,6 +115,7 @@ and an Android 10 phone.
 
 **13. Build History & Logs UI**
 - Logs exist in `.workspace/builds/` — surface them in the UI with color-coded status
+- ✅ Started: the project screen lists the last 10 builds with their status; opening the full logs is open
 
 **14. Diff / Version Tracking**
 - Track which version of HTML was used for each build — useful for debugging regressions
@@ -110,7 +127,8 @@ and an Android 10 phone.
 
 ## 🤖 For people who build with AI (added 2026-11-10)
 
-Most new users arrive with HTML an AI wrote for them. What gets in their way:
+Most new users arrive with HTML an AI wrote for them. What gets in their way
+(build order: [Milestone 11](#milestone-11-for-people-who-build-with-ai)):
 
 | Problem today | Feature |
 |---|---|
@@ -152,7 +170,17 @@ Security work still open is listed in [security-review.md](security-review.md)
 ### Milestone 10: Ecosystem
 - [ ] Template library
 - [ ] Google Play auto-upload integration
-- [ ] Batch build + build history UI
+- [x] Blank-site starter (1.2.5)
+- [x] Build history list on the project screen
+- [ ] Batch build
+
+### Milestone 11: For People Who Build with AI
+In build order. Suggested next, because the first two build on the existing
+preview console and code editor.
+- [x] Copy errors as an AI prompt from the preview console (Android)
+- [ ] Paste HTML → app
+- [ ] Make it work offline (download CDN files into the project)
+- [ ] MCP server on the CLI, after a simple agent skill and a demo show demand
 
 ---
 
