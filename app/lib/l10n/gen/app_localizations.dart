@@ -578,6 +578,24 @@ abstract class AppLocalizations {
   /// **'No console messages or issues'**
   String get noConsoleMessages;
 
+  /// No description provided for @copyAsAiPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as AI prompt'**
+  String get copyAsAiPrompt;
+
+  /// No description provided for @aiPromptCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it into your AI assistant.'**
+  String get aiPromptCopied;
+
+  /// No description provided for @couldNotCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy: {error}'**
+  String couldNotCopy(String error);
+
   /// No description provided for @viewport.
   ///
   /// In en, this message translates to:

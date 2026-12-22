@@ -354,6 +354,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noConsoleMessages => '没有控制台消息或问题';
 
   @override
+  String get copyAsAiPrompt => '复制为 AI 提示词';
+
+  @override
+  String get aiPromptCopied => '已复制。请粘贴到你的 AI 助手中。';
+
+  @override
+  String couldNotCopy(String error) {
+    return '无法复制:$error';
+  }
+
+  @override
   String get viewport => '视口';
 
   @override

@@ -103,7 +103,8 @@ Older release notes: [CHANGELOG.md](CHANGELOG.md).
   and new / rename / delete. Files stay inside the project's site folder, up to
   2 MB each; the start page can't be deleted by accident.
 - **Preview:** back/forward/reload, viewport presets, JavaScript console,
-  missing-file and blocked-link reports.
+  missing-file and blocked-link reports, and a button that copies the problems
+  as a prompt for an AI assistant (Android).
 - **Builds on the phone** without Gradle
   ([ADR 0002](docs/adr/0002-android-on-device-build.md)): debug and release
   APKs and App Bundles, with Install, Share and Save to device.
